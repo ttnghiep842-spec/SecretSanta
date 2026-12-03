@@ -40,7 +40,7 @@
 .home-content h1 {
   margin: 0;
   color: #291817;
-  font-size: 26px;
+  font-size: clamp(1.25rem, 6.67vw, 1.625rem);
   font-weight: 700;
   letter-spacing: -.35px;
   line-height: 30px;
@@ -50,7 +50,7 @@
   max-width: 320px;
   margin: 8px auto 0;
   color: #ad0f3c;
-  font-size: 11px;
+  font-size: clamp(.7rem, 2.9vw, .75rem);
   line-height: 1.4;
 }
 .home-message:empty { display: none; }
@@ -70,7 +70,7 @@
   border: 0;
   border-radius: 999px;
   font-family: inherit;
-  font-size: 15px;
+  font-size: clamp(.875rem, 3.85vw, .9375rem);
   font-weight: 700;
   white-space: nowrap;
   transition: transform .18s, box-shadow .18s;
@@ -86,9 +86,6 @@
   background: linear-gradient(105deg, #c42b32 0%, #830b1c 100%);
   color: #fff8f6;
   box-shadow: 0 6px 6px rgba(159, 19, 37, .2);
-}
-@media (max-width: 350px) {
-  .home-button { font-size: 14px; }
 }
 @media (max-height: 620px) {
   .home-button { min-height: 44px; }

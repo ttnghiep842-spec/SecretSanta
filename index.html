@@ -2,11 +2,12 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#fbf6eb" />
   <title>Ho-Ho-Whudunnit?</title>
   <link rel="stylesheet" href="styles.css?v=spin-result-dialog-20261203" />
   <link rel="stylesheet" href="welcome.css?v=figma-welcome-20261203" />
+  <link rel="stylesheet" href="wheel.css?v=figma-wheel-20261203" />
 </head>
 <body>
   <section class="home-screen" id="homeScreen">
@@ -25,16 +26,16 @@
   <div class="page-shell" id="appContent" hidden>
     <header class="topbar">
       <a class="brand" href="#gioi-thieu" aria-label="Xem giới thiệu Secret Santa" title="Xem giới thiệu Secret Santa">
-        <span class="brand-mark"><img src="icon_tree.png" alt="" /></span><span>Ho-Ho-Whudunnit?</span>
+        <span class="brand-mark"><img src="wheel-app-icon.png" alt="" /></span><span>Ho-Ho-Whudunnit?</span>
       </a>
       <nav class="nav-links" aria-label="Điều hướng">
         <a href="#lich-trinh">Lịch trình</a><a href="#wishlist">Wishlist</a>
       </nav>
-      <button class="profile-button" id="profileButton" type="button" aria-label="Trang cá nhân" title="Trang cá nhân"><img src="icon_user.png" alt="" /><span id="profileLabel" hidden></span></button>
+      <button class="profile-button" id="profileButton" type="button" aria-label="Trang cá nhân" title="Trang cá nhân"><img src="wheel-profile-icon.png" alt="" /><span id="profileLabel" hidden></span></button>
     </header>
 
     <main id="top">
-      <div class="christmas-top-scene" aria-hidden="true"><img class="top-banner" src="banner_top.png" alt="" /></div>
+      <div class="christmas-top-scene" aria-hidden="true"><img class="top-banner" src="wheel-holiday-banner.png" alt="" /></div>
       <section class="hero">
         <div class="hero-copy">
           <div class="eyebrow"><span class="eyebrow-sparkle">✳</span> MÙA LỄ HỘI 2026</div>
@@ -78,7 +79,7 @@
 
       <section class="draw-stage is-locked" id="drawStage" hidden>
         <div class="draw-card">
-          <div class="draw-heading"><span>Ho-Ho-Whudunnit?</span><h2>Vòng quay bí mật</h2><p id="drawMessage">Đang chờ admin mở vòng quay.</p></div>
+          <div class="draw-heading"><span>— &nbsp;Ho-Ho-Whudunnit?&nbsp; —</span><h2>Vòng quay bí mật</h2><p id="drawMessage">Đang chờ admin mở vòng quay.</p></div>
           <div class="wheel-wrap is-locked" id="wheelWrap">
             <div class="wheel-pointer" aria-hidden="true"></div>
             <div class="draw-wheel" id="drawWheel" aria-label="Vòng quay Secret Santa">
@@ -92,6 +93,8 @@
         <section class="recipient-card" id="recipientPanel" hidden><div class="draw-heading"><span>SECRET SANTA</span><h2>Wishlist người bạn tặng</h2><p>Giữ bí mật món quà nhé 🎁</p></div><h3 id="panelRecipientNickname"></h3><div class="recipient-wishlist" id="recipientWishlist"></div></section>
       </section>
 
+      <img class="draw-footer-snow" src="wheel-footer-snow.png" alt="" aria-hidden="true" />
+
       <section class="result-preview">
         <div class="result-icon">🎄</div><div class="result-text"><span class="overline">SAU NGÀY BỐC THĂM</span><h2>Một bí mật nhỏ đang chờ bạn</h2><p>Chỉ bạn mới xem được người mình sẽ tặng quà — cùng wishlist của họ.</p></div><button id="previewButton" class="outline-button">Xem thử kết quả <span>↗</span></button>
       </section>
@@ -100,7 +103,7 @@
     <div class="christmas-bottom-scene" aria-hidden="true"><img class="snow-ground" src="snow_ground.png" alt="" /><img class="bottom-banner" src="banner_bottom.png" alt="" /></div>
     <footer><a class="brand footer-brand" href="#top"><span class="brand-mark">🎁</span><span>secret<span class="brand-accent">santa</span></span></a><span>A project by Nghiep</span><a href="#lich-trinh">Lịch trình mùa lễ hội ↑</a></footer>
   </div>
-  <div class="site-credit" aria-label="A project by Nghiep">A project by Nghiep</div>
+  <div class="site-credit" aria-label="A project by Nghiệp">A project by Nghiệp</div>
   <dialog id="introDialog" class="intro-dialog" aria-label="Giới thiệu Secret Santa"><button class="intro-close" id="introClose" type="button" aria-label="Đóng giới thiệu">×</button><img src="Gioi-Thieu.jpg" alt="Giới thiệu Secret Santa: năm bước tham gia, lịch trình, minigame và quy định quà tặng." /></dialog>
   <dialog id="spinResultDialog" class="spin-result-dialog" aria-labelledby="recipientNickname"><div class="dialog-confetti">✦　✧　✦</div><p>Kết quả của bạn</p><h2 id="recipientNickname"></h2><button class="spin-result-ok" id="resultOk" type="button">OK, đã rõ</button></dialog>
   <dialog id="resultDialog" class="result-dialog"><button class="dialog-close" id="dialogClose" aria-label="Đóng">×</button><div class="dialog-confetti">✦　✧　✦</div><div class="eyebrow">BÍ MẬT CỦA BẠN</div><h2>Bạn sẽ tặng quà cho<br /><em>Minh Anh!</em></h2><p>Đây là wishlist của Minh Anh:</p><ul><li>🎁 Son dưỡng có màu</li><li>🎁 Một cuốn sách hay</li><li>🎁 Nến thơm mùi gỗ</li></ul><small>Đây là kết quả minh họa cho bản demo.</small></dialog>
