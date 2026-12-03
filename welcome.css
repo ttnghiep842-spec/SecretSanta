@@ -1,0 +1,95 @@
+/* Figma: Christmas Welcome · Mobile (390 × 728 frame) */
+.home-screen {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #fff9f7 0%, #f8ecec 100%);
+  color: #291817;
+  font-family: Arial, "Segoe UI", sans-serif;
+  text-align: center;
+}
+.home-artwork {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.home-art-layer {
+  position: absolute;
+  display: block;
+  max-width: none;
+  object-fit: fill;
+  height: auto;
+}
+.home-lights { inset: 0 0 auto; width: 100%; height: 27.52%; }
+.home-gift { left: 6.51%; top: 23.85%; width: 87.44%; height: 26.3%; }
+.home-snowman { left: 0; top: 54.12%; width: 100%; height: 31.86%; }
+.home-ribbon { left: 0; top: 94.06%; width: 100%; height: 5.99%; }
+.home-content {
+  position: absolute;
+  z-index: 1;
+  top: 51.24%;
+  left: 4.1%;
+  width: 91.8%;
+  transform: translateY(-50%);
+}
+.home-content h1 {
+  margin: 0;
+  color: #291817;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -.35px;
+  line-height: 30px;
+}
+.home-content h1 em { color: #ad0f3c; font-style: normal; }
+.home-message {
+  max-width: 320px;
+  margin: 8px auto 0;
+  color: #ad0f3c;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.home-message:empty { display: none; }
+.home-actions {
+  position: absolute;
+  z-index: 1;
+  left: 4.62%;
+  bottom: calc(7.55% + env(safe-area-inset-bottom));
+  display: flex;
+  width: 90.76%;
+  gap: 2.82%;
+}
+.home-button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 46px;
+  border: 0;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform .18s, box-shadow .18s;
+}
+.home-button:active { transform: scale(.98); }
+.home-login {
+  border: 1px solid #b11226;
+  background: #fbf4f3;
+  color: #911220;
+  box-shadow: 0 6px 6px rgba(159, 19, 37, .2);
+}
+.home-register {
+  background: linear-gradient(105deg, #c42b32 0%, #830b1c 100%);
+  color: #fff8f6;
+  box-shadow: 0 6px 6px rgba(159, 19, 37, .2);
+}
+@media (max-width: 350px) {
+  .home-button { font-size: 14px; }
+}
+@media (max-height: 620px) {
+  .home-button { min-height: 44px; }
+}
