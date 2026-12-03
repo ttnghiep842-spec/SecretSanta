@@ -12,7 +12,7 @@ const drawStage = document.querySelector('#drawStage');
 const drawWheel = document.querySelector('#drawWheel');
 const wheelWrap = document.querySelector('#wheelWrap');
 const spinButton = document.querySelector('#spinButton');
-const drawResult = document.querySelector('#drawResult');
+const spinResultDialog = document.querySelector('#spinResultDialog');
 const recipientPanel = document.querySelector('#recipientPanel');
 const message = document.querySelector('#formMessage');
 const signedIn = document.querySelector('#signedIn');
@@ -34,6 +34,7 @@ let spinInProgress = false;
 let awaitingResultAck = false;
 let renderedProfileEmail = null;
 let wheelParticipants = [];
+let pendingRecipient = null;
 
 function enterApp(section = 'wishlist') {
   homeScreen.hidden = true;
@@ -103,7 +104,9 @@ function updateCountdown() {
 function renderAccount() {
   const person = readCurrent();
   if (!person || person.email !== renderedProfileEmail) {
-    drawResult.hidden = true;
+    if (spinResultDialog.open) spinResultDialog.close();
+    pendingRecipient = null;
+    awaitingResultAck = false;
     recipientPanel.hidden = true;
     document.querySelector('.draw-card').hidden = false;
     spinButton.hidden = false;
@@ -222,12 +225,17 @@ function renderWheelNames(names) {
 }
 function showSpinResult(recipient) {
   document.querySelector('#recipientNickname').textContent = recipient.nickname || '';
-  drawResult.hidden = false;
+  pendingRecipient = recipient;
   awaitingResultAck = true;
-  spinButton.hidden = true;
+  spinButton.disabled = true;
+  spinButton.textContent = 'Đã quay xong';
+  spinResultDialog.showModal();
   drawWheel.classList.remove('spinning');
 }
 function showRecipientPanel(recipient) {
+  if (spinResultDialog.open) spinResultDialog.close();
+  pendingRecipient = null;
+  awaitingResultAck = false;
   document.querySelector('#panelRecipientNickname').textContent = recipient.nickname || '';
   const list = document.querySelector('#recipientWishlist');
   list.replaceChildren();
@@ -237,7 +245,6 @@ function showRecipientPanel(recipient) {
     wish.textContent = item;
     list.append(wish);
   });
-  drawResult.hidden = true;
   document.querySelector('.draw-card').hidden = true;
   recipientPanel.hidden = false;
   document.querySelector('#drawMessage').textContent = 'Đây là người bạn sẽ tặng quà.';
@@ -275,7 +282,7 @@ async function spinSecretSanta() {
     document.querySelector('#drawMessage').textContent = error.message || 'Không thể quay lúc này.';
   } finally {
     spinInProgress = false;
-    if (drawResult.hidden) {
+    if (!spinResultDialog.open) {
       spinButton.disabled = false;
       refreshDrawState();
     }
@@ -357,15 +364,9 @@ document.querySelectorAll('.brand').forEach(brand => brand.addEventListener('cli
 document.querySelector('#introClose').addEventListener('click', () => introDialog.close());
 introDialog.addEventListener('click', event => { if (event.target === introDialog) introDialog.close(); });
 document.querySelector('#resultOk').addEventListener('click', () => {
-  const person = readCurrent();
-  if (!person) return;
-  apiRequest({ action: 'spin', email: person.email }).then(result => {
-    if (result.ok) {
-      awaitingResultAck = false;
-      showRecipientPanel(result.recipient);
-    }
-  }).catch(() => showToast('Không tải được wishlist. Hãy thử lại.'));
+  if (pendingRecipient) showRecipientPanel(pendingRecipient);
 });
+spinResultDialog.addEventListener('cancel', event => event.preventDefault());
 profileDialog.addEventListener('click', event => { if (event.target === profileDialog) profileDialog.close(); });
 document.querySelector('#logoutButton').addEventListener('click', () => {
   localStorage.removeItem(sessionKey);
