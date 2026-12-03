@@ -188,4 +188,5 @@ body{background:#fff;color:#111}
 .site-credit{display:none;position:fixed;z-index:20;left:50%;bottom:max(6px,env(safe-area-inset-bottom));transform:translateX(-50%);color:#89828a;font:600 10px/1.2 "Segoe UI",Arial,sans-serif;white-space:nowrap;pointer-events:none;text-shadow:0 1px 2px #ffffffb3}
 .home-screen:not([hidden]) ~ .site-credit{display:block}
 @media(max-width:600px){.site-credit{display:block}#appContent.page-shell{padding:0 0 calc(20px + env(safe-area-inset-bottom))}}
+@media(max-width:600px){.home-actions{margin-bottom:14px}}
 
