@@ -27,6 +27,7 @@ const appContent = document.querySelector('#appContent');
 const loginDialog = document.querySelector('#loginDialog');
 const registerDialog = document.querySelector('#registerDialog');
 const profileDialog = document.querySelector('#profileDialog');
+const introDialog = document.querySelector('#introDialog');
 let drawPoller = null;
 let drawStateLoading = false;
 let spinInProgress = false;
@@ -37,6 +38,7 @@ let wheelParticipants = [];
 function enterApp(section = 'wishlist') {
   homeScreen.hidden = true;
   appContent.hidden = false;
+  if (!drawStage.hidden) refreshDrawState();
   window.scrollTo({ top: 0, behavior: 'instant' });
   if (section) setTimeout(() => document.querySelector(`#${section}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
 }
@@ -64,7 +66,7 @@ async function apiRequest(payload) {
   } catch (error) {
     if (error instanceof SyntaxError) throw new Error('Phản hồi từ Apps Script không phải JSON. Kiểm tra deployment /exec.');
     if (error.message && error.message.includes('Apps Script')) throw error;
-    throw new Error('Không thể kết nối Google Sheet. Kiểm tra quyền Web app và thử lại.');
+    throw new Error('Không thể kết nối. Kiểm tra quyền Web app và thử lại.');
   }
 }
 function localDateLabel(date) {
@@ -146,10 +148,15 @@ function stopDrawPolling() {
 function startDrawPolling() {
   if (drawPoller) return;
   refreshDrawState();
-  drawPoller = setInterval(refreshDrawState, 5000);
+  drawPoller = setInterval(() => {
+    if (!document.hidden) refreshDrawState();
+  }, 10000);
 }
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && !drawStage.hidden) refreshDrawState();
+});
 async function refreshDrawState() {
-  if (drawStateLoading || drawStage.hidden || spinInProgress || awaitingResultAck) return;
+  if (drawStateLoading || appContent.hidden || drawStage.hidden || spinInProgress || awaitingResultAck) return;
   const person = readCurrent();
   if (!person) return;
   drawStateLoading = true;
@@ -189,12 +196,27 @@ function renderWheelNames(names) {
   const colors = ['#ec4f65','#f7b849','#56a980','#55a9d3','#a774ca','#ef7f9b','#f1ba56','#55a98c'];
   const slices = names.map((_, i) => `${colors[i % colors.length]} ${i * 360 / count}deg ${(i + 1) * 360 / count}deg`).join(',');
   drawWheel.style.background = `conic-gradient(from ${-180 / count}deg,${slices})`;
+  const wheelSize = drawWheel.getBoundingClientRect().width - 14;
+  const outerRadius = wheelSize / 2;
+  const innerRadius = wheelSize * 0.135 + 7;
+  const labelWidth = Math.max(36, outerRadius - innerRadius - 8);
+  const labelRadius = (outerRadius + innerRadius) / 2;
+  const sliceWidth = 2 * labelRadius * Math.sin(Math.PI / count);
+  const labelFontSize = Math.max(6, Math.min(10, (sliceWidth - 4) / 3.2));
   wheelParticipants.forEach((person, i) => {
     const angle = i * 360 / count;
+    const radians = angle * Math.PI / 180;
     const label = document.createElement('span');
     label.className = 'wheel-name';
-    label.textContent = person.nickname;
-    label.style.setProperty('--angle', `${angle}deg`);
+    const fullNickname = String(person.nickname || '');
+    label.textContent = fullNickname;
+    label.title = fullNickname;
+    label.setAttribute('aria-label', fullNickname);
+    label.style.left = `${50 + Math.sin(radians) * labelRadius / wheelSize * 100}%`;
+    label.style.top = `${50 - Math.cos(radians) * labelRadius / wheelSize * 100}%`;
+    label.style.width = `${labelWidth}px`;
+    label.style.fontSize = `${labelFontSize}px`;
+    label.style.setProperty('--label-angle', `${angle + 90}deg`);
     root.append(label);
   });
 }
@@ -309,9 +331,9 @@ form.addEventListener('submit', async event => {
     if (!result.ok) throw new Error(result.error?.message || 'Không thể lưu wishlist.');
     saveCurrent(result.profile);
     renderAccount();
-    showToast('Wishlist đã được lưu vào Google Sheet!');
+    showToast('Wishlist đã được lưu!');
   } catch (error) {
-    message.textContent = error.message || 'Không thể kết nối Google Sheet. Hãy thử lại.';
+    message.textContent = error.message || 'Không thể kết nối. Hãy thử lại.';
     message.classList.add('error');
   } finally {
     submitButton.disabled = false;
@@ -328,6 +350,12 @@ document.querySelector('#profileButton').addEventListener('click', () => {
 });
 spinButton.addEventListener('click', spinSecretSanta);
 document.querySelector('#profileClose').addEventListener('click', () => profileDialog.close());
+document.querySelectorAll('.brand').forEach(brand => brand.addEventListener('click', event => {
+  event.preventDefault();
+  introDialog.showModal();
+}));
+document.querySelector('#introClose').addEventListener('click', () => introDialog.close());
+introDialog.addEventListener('click', event => { if (event.target === introDialog) introDialog.close(); });
 document.querySelector('#resultOk').addEventListener('click', () => {
   const person = readCurrent();
   if (!person) return;
@@ -387,7 +415,7 @@ document.querySelector('#registerForm').addEventListener('submit', async event =
     enterApp('wishlist');
     showToast(`Chào mừng ${nickname}! Thêm wishlist của bạn nhé.`);
   } catch (error) {
-    registerMessage.textContent = error.message || 'Không thể kết nối Google Sheet. Hãy thử lại.';
+    registerMessage.textContent = error.message || 'Không thể kết nối. Hãy thử lại.';
     registerMessage.classList.add('error');
   } finally {
     submitButton.disabled = false;
@@ -413,7 +441,7 @@ document.querySelector('#loginForm').addEventListener('submit', async event => {
     enterApp('top');
     showToast(`Chào mừng trở lại, ${result.profile.nickname}!`);
   } catch (error) {
-    loginMessage.textContent = error.message || 'Không thể kết nối Google Sheet. Hãy thử lại.';
+    loginMessage.textContent = error.message || 'Không thể kết nối. Hãy thử lại.';
     loginMessage.classList.add('error');
   } finally {
     submitButton.disabled = false;
@@ -427,15 +455,25 @@ resultDialog.addEventListener('click', event => { if (event.target === resultDia
 renderTimeline();
 updateCountdown();
 renderAccount();
+if (!localStorage.getItem(sessionKey)) introDialog.showModal();
 async function restoreSession() {
   const email = localStorage.getItem(sessionKey);
   if (!email) return;
+  const cachedProfile = readCurrent();
+  if (cachedProfile) {
+    renderAccount();
+    enterApp('top');
+  }
   try {
     const result = await apiRequest({ action: 'login', email });
     if (!result.ok) {
       if (result.error?.code === 'NOT_FOUND') {
         localStorage.removeItem(sessionKey);
         localStorage.removeItem(profileKey);
+        appContent.hidden = true;
+        homeScreen.hidden = false;
+        renderAccount();
+        return;
       }
       throw new Error(result.error?.message || 'Không thể xác nhận tài khoản.');
     }
@@ -443,8 +481,12 @@ async function restoreSession() {
     renderAccount();
     enterApp('top');
   } catch (error) {
-    const homeMessage = document.querySelector('#homeMessage');
-    if (homeMessage) homeMessage.textContent = 'Chưa đồng bộ được tài khoản. Hãy kiểm tra kết nối rồi đăng nhập lại.';
+    if (cachedProfile) {
+      showToast('Đang dùng phiên đã lưu trên máy; kiểm tra Dữ liệu chưa thành công.');
+    } else {
+      const homeMessage = document.querySelector('#homeMessage');
+      if (homeMessage) homeMessage.textContent = 'Chưa đồng bộ được tài khoản. Hãy kiểm tra kết nối rồi đăng nhập lại.';
+    }
   }
 }
 restoreSession();

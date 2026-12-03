@@ -2,26 +2,26 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#fbf6eb" />
-  <title>Secret Santa — Mùa Giáng Sinh</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Ho-Ho-Whudunnit?</title>
+  <link rel="stylesheet" href="styles.css?v=visible-credit-20261203" />
 </head>
 <body>
   <section class="home-screen" id="homeScreen">
     <div class="home-content">
       <img class="home-hero-image" src="secret-santa-gift.png" alt="Hộp quà Secret Santa nhiều màu sắc" />
       <h1>Món quà bí mật<br /><em>đang chờ bạn!</em></h1>
-      <p>Mở hộp quà để khám phá Secret Santa của nhóm mình.</p>
-      <div class="home-next-date"><span>✦</span> Bốc thăm ngày 07 tháng 12</div>
+      <p> </p>
+      <div class="home-next-date"><span>✦</span>  </div>
       <p class="home-message" id="homeMessage" role="status"></p>
     </div>
     <div class="home-actions"><button class="home-button home-login" id="loginButton">Đăng nhập</button><button class="home-button home-register" id="registerButton">Đăng ký</button></div>
   </section>
   <div class="page-shell" id="appContent" hidden>
     <header class="topbar">
-      <a class="brand" href="#top" aria-label="Secret Santa trang chủ">
-        <span class="brand-mark"><img src="icon_tree.png" alt="" /></span><span>Secret Santa</span>
+      <a class="brand" href="#gioi-thieu" aria-label="Xem giới thiệu Secret Santa" title="Xem giới thiệu Secret Santa">
+        <span class="brand-mark"><img src="icon_tree.png" alt="" /></span><span>Ho-Ho-Whudunnit?</span>
       </a>
       <nav class="nav-links" aria-label="Điều hướng">
         <a href="#lich-trinh">Lịch trình</a><a href="#wishlist">Wishlist</a>
@@ -36,7 +36,7 @@
           <div class="eyebrow"><span class="eyebrow-sparkle">✳</span> MÙA LỄ HỘI 2026</div>
           <h1>Món quà bí mật,<br /><em>niềm vui bất ngờ.</em></h1>
           <p>Một chút bí mật, thật nhiều niềm vui. Cùng nhóm mình tạo nên một mùa Secret Santa thật đáng nhớ nhé!</p>
-          <a class="primary-button" href="#wishlist">Tham gia Secret Santa <span>↗</span></a>
+          <a class="primary-button" href="#wishlist">Tham gia Ho-Ho-Whudunnit? <span>↗</span></a>
           <div class="participant-note"><span class="avatar-stack"><i>H</i><i>M</i><i>L</i><i>+</i></span><span>Nhóm nhỏ, niềm vui lớn <b>· 10–20 người</b></span></div>
         </div>
         <div class="hero-art" aria-label="Minh họa hộp quà Giáng Sinh">
@@ -56,25 +56,25 @@
       </section>
 
       <section class="join-section" id="wishlist">
-        <div class="join-copy"><div class="eyebrow">ĐẾN LƯỢT BẠN RỒI</div><h2>Wishlist của bạn<br /><em>đang chờ đây.</em></h2><p>Ghi lại 3 món quà bạn thích. Người được ghép với bạn sẽ xem wishlist này.</p><div class="privacy-note"><span>🔒</span> Email và wishlist được lưu trong Google Sheet của nhóm.</div></div>
+        <div class="join-copy"><div class="eyebrow">ĐẾN LƯỢT BẠN RỒI</div><h2>Wishlist của bạn<br /><em>đang chờ đây.</em></h2><p>Ghi lại 3 món quà bạn thích. Người được ghép với bạn sẽ xem wishlist này.</p><div class="privacy-note"><span>🔒</span> Email và wishlist đã được lưu.</div></div>
         <div class="join-card">
           <div class="join-card-head"><span class="card-icon">✉</span><div><h3 id="formTitle">Tham gia nhóm</h3><p>Chỉ mất một phút thôi!</p></div></div>
           <form id="joinForm">
             <label for="nickname">Nickname <span>*</span></label><input id="nickname" name="nickname" placeholder="Ví dụ: Bé Mây" maxlength="32" required />
-            <label for="email">Email <span>*</span></label><input id="email" name="email" type="email" pattern="[A-Za-z0-9](?:[A-Za-z0-9.]{0,28}[A-Za-z0-9])?@gmail\.com" title="Chỉ chấp nhận địa chỉ Gmail hợp lệ" placeholder="tenban@gmail.com" required />
+            <label for="email">Email <span>*</span></label><input id="email" name="email" type="email" pattern="[A-Za-z0-9](?:[A-Za-z0-9.]{0,28}[A-Za-z0-9])?@gmail\.com" title="Chỉ chấp nhận địa chỉ Gmail hợp lệ" placeholder=" " required />
             <div class="wishlist-title"><label>Wishlist của bạn</label><small>3 món quà · có thể thêm sau</small></div>
-            <div class="wish-inputs"><input name="wish1" placeholder="Ví dụ: Xe hơi" maxlength="80" /><input name="wish2" placeholder="Ví dụ: Điện thoại" maxlength="80" /><input name="wish3" placeholder="Ví dụ: Son môi" maxlength="80" /></div>
+            <div class="wish-inputs"><input name="wish1" placeholder="Wishlist 1" maxlength="80" /><input name="wish2" placeholder="Wishlist 2" maxlength="80" /><input name="wish3" placeholder="Wishlist 3" maxlength="80" /></div>
             <button class="submit-button" type="submit">Xác nhận <span>→</span></button>
             <p class="form-message" id="formMessage" role="status"></p>
           </form>
           <div class="signed-in" id="signedIn" hidden></div>
-          <div class="demo-note">Tài khoản và wishlist được đồng bộ với Google Sheet.</div>
+          <div class="demo-note">Tài khoản và wishlist đang được đồng bộ.</div>
         </div>
       </section>
 
       <section class="draw-stage is-locked" id="drawStage" hidden>
         <div class="draw-card">
-          <div class="draw-heading"><span>SECRET SANTA</span><h2>Vòng quay bí mật</h2><p id="drawMessage">Đang chờ admin mở vòng quay.</p></div>
+          <div class="draw-heading"><span>Ho-Ho-Whudunnit?</span><h2>Vòng quay bí mật</h2><p id="drawMessage">Đang chờ admin mở vòng quay.</p></div>
           <div class="wheel-wrap is-locked" id="wheelWrap">
             <div class="wheel-pointer" aria-hidden="true"></div>
             <div class="draw-wheel" id="drawWheel" aria-label="Vòng quay Secret Santa">
@@ -95,13 +95,15 @@
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </main>
     <div class="christmas-bottom-scene" aria-hidden="true"><img class="snow-ground" src="snow_ground.png" alt="" /><img class="bottom-banner" src="banner_bottom.png" alt="" /></div>
-    <footer><a class="brand footer-brand" href="#top"><span class="brand-mark">🎁</span><span>secret<span class="brand-accent">santa</span></span></a><span>Được làm bằng một chút phép màu <b>♥</b></span><a href="#lich-trinh">Lịch trình mùa lễ hội ↑</a></footer>
+    <footer><a class="brand footer-brand" href="#top"><span class="brand-mark">🎁</span><span>secret<span class="brand-accent">santa</span></span></a><span>A project by Nghiep</span><a href="#lich-trinh">Lịch trình mùa lễ hội ↑</a></footer>
   </div>
+  <div class="site-credit" aria-label="A project by Nghiep">A project by Nghiep</div>
+  <dialog id="introDialog" class="intro-dialog" aria-label="Giới thiệu Secret Santa"><button class="intro-close" id="introClose" type="button" aria-label="Đóng giới thiệu">×</button><img src="Gioi-Thieu.jpg" alt="Giới thiệu Secret Santa: năm bước tham gia, lịch trình, minigame và quy định quà tặng." /></dialog>
   <dialog id="resultDialog" class="result-dialog"><button class="dialog-close" id="dialogClose" aria-label="Đóng">×</button><div class="dialog-confetti">✦　✧　✦</div><div class="eyebrow">BÍ MẬT CỦA BẠN</div><h2>Bạn sẽ tặng quà cho<br /><em>Minh Anh!</em></h2><p>Đây là wishlist của Minh Anh:</p><ul><li>🎁 Son dưỡng có màu</li><li>🎁 Một cuốn sách hay</li><li>🎁 Nến thơm mùi gỗ</li></ul><small>Đây là kết quả minh họa cho bản demo.</small></dialog>
-  <dialog id="loginDialog" class="login-dialog"><button class="dialog-close" id="loginClose" aria-label="Đóng">×</button><div class="login-symbol">✉</div><div class="eyebrow">CHÀO MỪNG TRỞ LẠI</div><h2>Đăng nhập</h2><p>Nhập email bạn đã dùng để đăng ký.</p><form id="loginForm"><label for="loginEmail">Email</label><input id="loginEmail" type="email" required pattern="[A-Za-z0-9](?:[A-Za-z0-9.]{0,28}[A-Za-z0-9])?@gmail\.com" title="Chỉ chấp nhận địa chỉ Gmail hợp lệ" placeholder="tenban@gmail.com" /><p class="login-message" id="loginMessage" role="status"></p><button class="submit-button" type="submit">Tiếp tục <span>→</span></button></form><small>Tài khoản được đối chiếu với Google Sheet.</small></dialog>
-  <dialog id="registerDialog" class="login-dialog register-dialog"><button class="dialog-close" id="registerClose" aria-label="Đóng">×</button><div class="login-symbol">✉</div><div class="eyebrow">THAM GIA SECRET SANTA</div><h2>Đăng ký</h2><p>Nhập tên thật, nickname và email để tham gia.</p><form id="registerForm"><label for="registerFullName">Tên thật</label><input id="registerFullName" maxlength="80" required placeholder="Ví dụ: Nguyễn Minh Anh" /><label for="registerNickname">Nickname</label><input id="registerNickname" maxlength="32" required placeholder="Ví dụ: Bé Mây" /><label for="registerEmail">Email</label><input id="registerEmail" type="email" required pattern="[A-Za-z0-9](?:[A-Za-z0-9.]{0,28}[A-Za-z0-9])?@gmail\.com" title="Chỉ chấp nhận địa chỉ Gmail hợp lệ" placeholder="tenban@gmail.com" /><p class="login-message" id="registerMessage" role="status"></p><button class="submit-button" type="submit">Tạo tài khoản <span>→</span></button></form><small>Wishlist gồm 3 món quà sẽ được thêm sau khi đăng ký.</small></dialog>
+  <dialog id="loginDialog" class="login-dialog"><button class="dialog-close" id="loginClose" aria-label="Đóng">×</button><div class="login-symbol">✉</div><div class="eyebrow">CHÀO MỪNG TRỞ LẠI</div><h2>Đăng nhập</h2><p>Nhập email bạn đã dùng để đăng ký.</p><form id="loginForm"><label for="loginEmail">Email</label><input id="loginEmail" type="email" required pattern="[A-Za-z0-9](?:[A-Za-z0-9.]{0,28}[A-Za-z0-9])?@gmail\.com" title="Chỉ chấp nhận địa chỉ Gmail hợp lệ" placeholder=" " /><p class="login-message" id="loginMessage" role="status"></p><button class="submit-button" type="submit">Tiếp tục <span>→</span></button></form><small> </small></dialog>
+  <dialog id="registerDialog" class="login-dialog register-dialog"><button class="dialog-close" id="registerClose" aria-label="Đóng">×</button><div class="login-symbol">✉</div><div class="eyebrow">THAM GIA Ho-Ho-Whudunnit?</div><h2>Đăng ký</h2><p>Nhập Họ và Tên, Nickname và Email để tham gia.</p><form id="registerForm"><label for="registerFullName">Họ và Tên</label><input id="registerFullName" maxlength="80" required placeholder= "" /><label for="registerNickname">Nickname</label><input id="registerNickname" maxlength="32" required placeholder=" " /><label for="registerEmail">Email</label><input id="registerEmail" type="email" required pattern="[A-Za-z0-9](?:[A-Za-z0-9.]{0,28}[A-Za-z0-9])?@gmail\.com" title="Chỉ chấp nhận địa chỉ Gmail hợp lệ" placeholder=" " /><p class="login-message" id="registerMessage" role="status"></p><button class="submit-button" type="submit">Tạo tài khoản <span>→</span></button></form></dialog>
   <dialog id="profileDialog" class="profile-dialog"><button class="dialog-close" id="profileClose" aria-label="Đóng">×</button><div class="profile-dialog-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"></circle><path d="M5.7 19c.7-3.1 3-4.7 6.3-4.7s5.6 1.6 6.3 4.7"></path></svg></div><h2>Trang cá nhân</h2><div class="profile-details"><p><span>Tên thật</span><strong id="profileFullName"></strong></p><p><span>Nickname</span><strong id="profileNickname"></strong></p><p><span>Email</span><strong id="profileEmail"></strong></p></div><button class="profile-logout" id="logoutButton" type="button">Đăng xuất</button></dialog>
-  <script src="app.js?v=20261202-wheel-sync"></script>
+  <script src="app.js?v=20261203-intro-popup"></script>
 </body>
 </html>
 
