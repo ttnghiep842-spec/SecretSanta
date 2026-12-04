@@ -80,3 +80,15 @@ body:has(#drawStage:not([hidden])) { background: #f5ced2; }
   .wheel-wrap { width: min(80vw, 37dvh, 320px); margin: 3px auto; }
   .draw-heading p { font-size: 12px; }
 }
+/* Keep Safari's app canvas inside the stable browser viewport after reload. */
+@supports (height:100svh) {
+  @media (max-width:600px) {
+    #appContent.page-shell { height:100svh; }
+    #appContent:has(#drawStage:not([hidden])) .topbar {
+      flex-basis:calc(58px + env(safe-area-inset-top,0px));
+      height:calc(58px + env(safe-area-inset-top,0px));
+      min-height:calc(58px + env(safe-area-inset-top,0px));
+      padding:env(safe-area-inset-top,0px) 18px 0;
+    }
+  }
+}
