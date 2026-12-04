@@ -68,6 +68,60 @@ async function apiRequest(payload) {
     throw new Error('Không thể kết nối. Kiểm tra quyền Web app và thử lại.');
   }
 }
+let updateCheckInProgress = false;
+let updateReloadPending = false;
+let updateReloadTimer = null;
+function sameAssetVersion(currentUrl, latestUrl) {
+  const current = new URL(currentUrl, document.baseURI);
+  const latest = new URL(latestUrl, document.baseURI);
+  return current.pathname === latest.pathname && current.search === latest.search;
+}
+async function checkForAppUpdate() {
+  if (document.hidden || updateCheckInProgress) return;
+  updateCheckInProgress = true;
+  try {
+    const response = await fetch(window.location.href, { cache: 'no-store' });
+    if (!response.ok) return;
+    const latestDocument = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const currentStyles = [...document.querySelectorAll('link[rel="stylesheet"]')].map(link => link.href);
+    const latestStyles = [...latestDocument.querySelectorAll('link[rel="stylesheet"]')].map(link => new URL(link.getAttribute('href'), response.url).href);
+    const currentScript = document.querySelector('script[src*="app.js"]')?.src;
+    const latestScript = latestDocument.querySelector('script[src*="app.js"]')?.getAttribute('src');
+    const styleVersionsMatch = currentStyles.length === latestStyles.length
+      && currentStyles.every((url, index) => sameAssetVersion(url, latestStyles[index]));
+    const scriptVersionsMatch = Boolean(currentScript && latestScript && sameAssetVersion(currentScript, new URL(latestScript, response.url).href));
+    if (styleVersionsMatch && scriptVersionsMatch) return;
+    updateReloadPending = true;
+    reloadForAppUpdateWhenSafe();
+  } catch {
+    // An offline or blocked version check should not interrupt the current session.
+  } finally {
+    updateCheckInProgress = false;
+  }
+}
+function canReloadForAppUpdate() {
+  if (document.hidden || spinInProgress || awaitingResultAck || document.querySelector('dialog[open]')) return false;
+  if (form.hidden) return true;
+  const person = readCurrent();
+  if (!person) return false;
+  const savedWishlist = Array.isArray(person.wishlist) ? person.wishlist : [];
+  return ['wish1', 'wish2', 'wish3'].every((name, index) => form.elements[name].value.trim() === (savedWishlist[index] || ''));
+}
+function reloadForAppUpdateWhenSafe() {
+  if (!updateReloadPending || updateReloadTimer) return;
+  if (canReloadForAppUpdate()) {
+    window.location.reload();
+    return;
+  }
+  updateReloadTimer = setTimeout(() => {
+    updateReloadTimer = null;
+    reloadForAppUpdateWhenSafe();
+  }, 15000);
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) checkForAppUpdate();
+});
+window.addEventListener('focus', checkForAppUpdate);
 function localDateLabel(date) {
   return new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'Asia/Bangkok' }).format(date);
 }
