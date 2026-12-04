@@ -36,12 +36,10 @@ let renderedProfileEmail = null;
 let wheelParticipants = [];
 let pendingRecipient = null;
 
-function enterApp(section = 'wishlist') {
+function enterApp() {
   homeScreen.hidden = true;
   appContent.hidden = false;
   if (!drawStage.hidden) refreshDrawState();
-  window.scrollTo({ top: 0, behavior: 'instant' });
-  if (section) setTimeout(() => document.querySelector(`#${section}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
 }
 
 function readCurrent() {
@@ -413,7 +411,7 @@ document.querySelector('#registerForm').addEventListener('submit', async event =
     saveCurrent(result.profile);
     registerDialog.close();
     renderAccount();
-    enterApp('wishlist');
+    enterApp();
     showToast(`Chào mừng ${nickname}! Thêm wishlist của bạn nhé.`);
   } catch (error) {
     registerMessage.textContent = error.message || 'Không thể kết nối. Hãy thử lại.';
@@ -439,7 +437,7 @@ document.querySelector('#loginForm').addEventListener('submit', async event => {
     saveCurrent(result.profile);
     loginDialog.close();
     renderAccount();
-    enterApp('top');
+    enterApp();
     showToast(`Chào mừng trở lại, ${result.profile.nickname}!`);
   } catch (error) {
     loginMessage.textContent = error.message || 'Không thể kết nối. Hãy thử lại.';
@@ -463,7 +461,7 @@ async function restoreSession() {
   const cachedProfile = readCurrent();
   if (cachedProfile) {
     renderAccount();
-    enterApp('top');
+    enterApp();
   }
   try {
     const result = await apiRequest({ action: 'login', email });
@@ -480,7 +478,7 @@ async function restoreSession() {
     }
     saveCurrent(result.profile);
     renderAccount();
-    enterApp('top');
+    enterApp();
   } catch (error) {
     if (cachedProfile) {
       showToast('Đang dùng phiên đã lưu trên máy; kiểm tra Dữ liệu chưa thành công.');
