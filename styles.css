@@ -144,3 +144,131 @@
   .spin-result-ok { font-size: var(--mobile-type-base); }
   .toast { max-width: calc(100vw - 32px); font-size: var(--mobile-type-sm); }
 }
+
+/* Wishlist screen: match the Christmas Wishlist mobile frame (Figma 9:4). */
+#appContent.page-shell{
+  display:flex;
+  flex-direction:column;
+  width:min(100%, 480px);
+  height:100vh;
+  height:100dvh;
+  min-height:0;
+  max-width:none;
+  margin:0 auto;
+  padding:0;
+  overflow:hidden;
+  background:linear-gradient(180deg,#f5ced2 0%,#fef1ef 52%,#f8dadd 100%);
+  box-shadow:0 0 36px rgba(122,14,26,.08);
+}
+#appContent .topbar{
+  position:relative;
+  z-index:3;
+  flex:0 0 58px;
+  width:100%;
+  height:58px;
+  min-height:58px;
+  margin:0;
+  padding:0 18px;
+  border:0;
+  background:#801222;
+}
+#appContent .brand{gap:16px;color:#fff8f6;font-size:20.5px;letter-spacing:-.4px}
+#appContent .brand-mark{width:42px;height:42px;overflow:hidden;background:transparent}
+#appContent .brand-mark img{display:block;width:100%;height:100%;object-fit:contain}
+#appContent .profile-button{width:37px;height:37px;padding:0;border:0;border-radius:50%;background:transparent}
+#appContent .profile-button img{display:block;width:100%;height:100%;object-fit:contain}
+#appContent main{
+  display:block;
+  position:relative;
+  isolation:isolate;
+  flex:1;
+  min-height:0;
+  overflow:hidden;
+  background-image:linear-gradient(180deg,#f5ced2 0%,#fef1ef 52%,#f8dadd 100%);
+}
+#appContent .christmas-top-scene{
+  position:absolute;
+  z-index:0;
+  top:-14px;
+  left:0;
+  width:100%;
+  height:159px;
+  margin:0;
+  overflow:hidden;
+}
+#appContent .top-banner{width:100%;height:100%;object-fit:cover;object-position:center}
+#appContent .join-section{
+  position:absolute;
+  z-index:2;
+  top:135px;
+  left:0;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  width:100%;
+  min-height:0;
+  margin:0;
+  padding:0 16px 24px;
+  border:0;
+}
+#appContent .join-copy,#appContent .join-card-head,#appContent .wishlist-title,#appContent .demo-note,
+#appContent #nickname,#appContent #email,#appContent .join-card form>label{display:none!important}
+#appContent .join-card{
+  width:100%;
+  max-width:430px;
+  padding:34px 18px 22px;
+  border:1.5px solid #fffaf8;
+  border-radius:22px;
+  background:#fbedec;
+  box-shadow:0 9px 15px rgba(122,14,26,.15);
+}
+#appContent .join-card form{display:grid;gap:0}
+#appContent .wish-inputs{display:grid;gap:12px}
+#appContent .wish-inputs input{
+  width:100%;
+  height:56px;
+  min-height:56px;
+  padding:0 16px;
+  border:1px solid #e7c9c8;
+  border-radius:16px;
+  background:#fffcfb;
+  color:#775d5d;
+  font:500 15px/1.3 "Segoe UI",Arial,sans-serif;
+  box-shadow:none;
+}
+#appContent .wish-inputs input::placeholder{color:#775d5d;opacity:1;font-weight:500}
+#appContent .wish-inputs input:focus{border-color:#b66b70;box-shadow:0 0 0 3px rgba(182,107,112,.14)}
+#appContent .join-card .submit-button{
+  width:100%;
+  height:56px;
+  min-height:56px;
+  margin-top:22px;
+  padding:0 48px;
+  border:0;
+  border-radius:17px;
+  background:linear-gradient(100deg,#c23c4c,#850e20);
+  color:#fff9f7;
+  font:800 16px/1 "Segoe UI",Arial,sans-serif;
+  box-shadow:none;
+}
+#appContent .join-card .submit-button:hover{background:linear-gradient(100deg,#c23c4c,#850e20);transform:none}
+#appContent .join-card .submit-button span{position:absolute;right:24px;top:50%;transform:translateY(-50%);font-size:23px;font-weight:400}
+#appContent .join-card .submit-button{position:relative}
+#appContent .form-message:empty{display:none}
+#appContent .form-message:not(:empty){padding:8px 2px 0;text-align:center}
+#appContent .draw-footer-snow{position:fixed;z-index:1;left:50%;bottom:-1px;display:block;width:min(100%,480px);height:auto;transform:translateX(-50%);pointer-events:none}
+#appContent .christmas-bottom-scene,#appContent footer{display:none!important}
+.site-credit{display:block;bottom:max(21px,env(safe-area-inset-bottom));color:#8b4545;font:400 11px/1.2 "Segoe UI",Arial,sans-serif}
+@media(max-width:480px){
+  #appContent.page-shell{width:100%}
+  #appContent .topbar{padding:0 18px}
+  #appContent .join-section{top:135px;padding-right:16px;padding-left:16px}
+  #appContent .draw-footer-snow{width:100%}
+}
+@media(max-height:620px){
+  #appContent .join-section{top:112px}
+  #appContent .join-card{padding-top:20px;padding-bottom:16px}
+  #appContent .wish-inputs{gap:8px}
+  #appContent .wish-inputs input{height:48px;min-height:48px}
+  #appContent .join-card .submit-button{height:48px;min-height:48px;margin-top:14px}
+}
